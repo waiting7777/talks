@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>先蓋工坊，再蓋工廠</title>
+<meta name="description" content="整理 Flask 作者 Armin Ronacher 在 AI Engineer Code Summit 2026 的演講：模型一直變強，人的注意力沒有變多。三個做法：知道什麼時候說不、留在迴圈裡、守住共用的標準。">
+<style>
+:root{--bg:#fbfaf7;--fg:#1f1f1c;--muted:#6b6a64;--line:#e4e1d8;--card:#fff;--accent:#4f46b8;--go:#2b2a27;--soft:#f3f1ec;--wood:#e3c07e;--grid:#5a4626;--bad:#b4442f;--ok:#2f6f4f}
+@media (prefers-color-scheme:dark){:root{--bg:#141320;--fg:#ecebf2;--muted:#a3a1b4;--line:#2c2a3d;--card:#1c1b2a;--accent:#a49cf5;--go:#ecebf2;--soft:#21203a;--wood:#b8935a;--grid:#3a2c14;--bad:#ec8b76;--ok:#8fd1ac}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:820px;margin:0 auto;padding:48px 16px 80px}
+.back{font-size:.9rem}
+h1{font-size:2.1rem;line-height:1.3;margin:20px 0 8px}
+.meta{color:var(--muted);font-size:.95rem}
+h2{font-size:1.4rem;margin:56px 0 14px;padding-top:12px;border-top:1px solid var(--line)}
+h2 .n{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:.4em}
+.pull{font-size:1.15rem;font-weight:600;margin:20px 0;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+@media (max-width:600px){.two{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.box h3{margin:0 0 6px;font-size:1.02rem}
+.box p{margin:0;color:var(--muted);font-size:.96rem}
+.box b.big{display:block;font-size:1.5rem;color:var(--fg);font-variant-numeric:tabular-nums}
+.pair{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:22px 0;overflow:hidden}
+.pair h3{margin:0;padding:14px 18px;font-size:1.1rem;border-bottom:1px solid var(--line)}
+.pair h3 .k{color:var(--accent);margin-right:.4em}
+.cols{display:grid;grid-template-columns:1fr 1fr}
+@media (max-width:600px){.cols{grid-template-columns:1fr}}
+.col{padding:14px 18px}
+.col+.col{border-left:1px solid var(--line)}
+@media (max-width:600px){.col+.col{border-left:0;border-top:1px solid var(--line)}}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:1px 10px;margin-bottom:6px}
+.tag.go{background:var(--go);color:var(--bg)}
+.tag.sw{background:var(--accent);color:var(--bg)}
+.col p{margin:6px 0;font-size:.97rem}
+.but{color:var(--muted)}
+.take{margin:0;padding:12px 18px;background:var(--soft);border-top:1px solid var(--line);font-weight:700}
+.pair figure{margin:0;padding:14px 18px 4px;border-bottom:1px solid var(--line)}
+figure{margin:22px 0}
+figure svg{display:block;width:100%;height:auto}
+figcaption{color:var(--muted);font-size:.88rem;margin:6px 0 10px}
+.q{font-size:1.15rem;padding:20px 22px;border:1px dashed var(--accent);border-radius:8px;margin:24px 0;font-weight:600}
+a{color:var(--accent)}
+footer{margin-top:56px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px;line-height:1.8}
+footer ul{padding-left:18px;margin:6px 0}
+.s-fg{fill:var(--fg)}.s-mut{fill:var(--muted)}.s-acc{fill:var(--accent)}
+.s-line{stroke:var(--line);stroke-width:1}
+.s-card{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.s-soft{fill:var(--soft)}
+.s-curve{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.s-bad{fill:none;stroke:var(--bad);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.s-badf{fill:var(--bad)}.s-okf{fill:var(--ok)}
+.s-dash{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 5}
+.s-arrow{stroke:var(--accent);stroke-width:3;fill:none}
+text{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif}
+.box+.box,.two+.box{margin-top:12px}
+.pair .col{padding:14px 18px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">← 技術分享合集</a>
+<h1>先蓋工坊，再蓋工廠：AI 寫程式越強，瓶頸在哪？</h1>
+<div class="meta">10 分鐘技術分享｜整理 Armin Ronacher 在 AI Engineer Code Summit 2026 的演講</div>
+
+<h2><span class="n">01</span>十分鐘開好，兩週後沒人顧</h2>
+<p>用 AI 寫程式的人大概都有這種經驗：叫 agent 開一個新專案，十分鐘就跑起來了；兩個禮拜後回頭看，那個專案已經沒有人在顧了。</p>
+<p>這場演講的講者是 Armin Ronacher。他是 Python 網頁框架 Flask 的作者，在錯誤監控服務 Sentry 待了十年，現在是 Earendil 的共同創辦人兼技術長，做一個開源的 coding agent，叫 Pi。他寫程式幾乎都用自己的 agent，這場講的是他自己一整年的使用數據。</p>
+<p class="pull">現在我們什麼都做得出來，但也許不該什麼都做。</p>
+
+<h2><span class="n">02</span>工廠和工坊</h2>
+<p>現在很多人在談「軟體工廠」：一群 agent 自動接需求、自動寫、自動上線，比的是一天能做出多少東西。</p>
+<div class="two">
+<div class="box"><h3>工廠</h3><p>追數量。一天做出多少個功能、開了多少個專案。</p></div>
+<div class="box"><h3>工坊</h3><p>追品質。每一件作品能做到多好，像藝術家的工作室。</p></div>
+</div>
+<p>Armin 的看法是：AI 這麼強的工具，應該拿來放大野心和品質，做出以前做不到的軟體，而不只是做更多一樣的東西。工坊要先蓋好，工廠才有意義。</p>
+
+<h2><span class="n">03</span>模型一直變強，工具沒怎麼改</h2>
+<p>包在模型外面、讓它能讀檔案、跑指令的那層程式，叫 harness。Pi 就是一個 harness。Armin 發現：</p>
+<ul>
+<li><b>以前的提示技巧和外掛，很多用不到了。</b>他以前很愛一個讓 agent 朝目標一直自己改的外掛，換到最新的模型，整個不需要了。</li>
+<li><b>每換一代模型，他需要糾正 agent 的次數就往下掉</b>，中途把 agent 停掉的比例也跟著掉。</li>
+<li><b>agent 一次自己跑的時間變長了</b>，而且越來越常直接下終端機指令。這些他都沒改設定，是模型自己長出來的。</li>
+</ul>
+<figure aria-label="agent 交代一次任務後自己跑的時間：Opus 4.6 那一代約 2.5 分鐘，最新模型 14 分鐘以上">
+<svg viewBox="0 0 720 150" role="img">
+<title>agent 一次自己跑多久</title>
+<text class="s-mut" x="10" y="44" font-size="14">Opus 4.6 那一代</text>
+<rect class="s-soft" x="170" y="26" width="64" height="26" rx="6"/>
+<text class="s-fg" x="244" y="45" font-size="15" font-weight="700">約 2.5 分鐘</text>
+<text class="s-mut" x="10" y="104" font-size="14">最新的模型</text>
+<rect class="s-acc" x="170" y="86" width="360" height="26" rx="6"/>
+<text class="s-fg" x="540" y="105" font-size="15" font-weight="700">14 分鐘以上</text>
+</svg>
+<figcaption>交代一個任務之後，agent 自己跑多久才回來找人。數字來自 Armin 自己的使用紀錄。</figcaption>
+</figure>
+
+<h2><span class="n">04</span>沒有變的，是人</h2>
+<p>模型一直變強，那什麼沒有變？Armin 每天送出去的 prompt，一整年都差不多，大約 120 到 190 個。可是 agent 幫他做的事，從一天不到一個工作日，變成好幾個工作日的量。</p>
+<p>人能下的指令沒有變多，agent 做的事一直變多。開專案這件事最明顯：</p>
+<figure aria-label="一年開了 141 個專案，固定回去顧的只有 10 到 15 個">
+<svg viewBox="0 0 720 150" role="img">
+<title>開了多少、顧了多少</title>
+<text class="s-mut" x="10" y="44" font-size="14">一年開的專案</text>
+<rect class="s-acc" x="170" y="26" width="420" height="26" rx="6"/>
+<text class="s-fg" x="600" y="45" font-size="15" font-weight="700">141 個</text>
+<text class="s-mut" x="10" y="104" font-size="14">固定回去顧的</text>
+<rect class="s-soft" x="170" y="86" width="45" height="26" rx="6"/>
+<text class="s-fg" x="225" y="105" font-size="15" font-weight="700">10 到 15 個，一直沒有變多</text>
+</svg>
+<figcaption>開新專案變得很容易，維護一點都沒有變簡單。</figcaption>
+</figure>
+<p>他有個朋友把自己的開源專案全部自動化：issue 進來，agent 自己 review、自己 commit、自己回覆。最後還是關掉了，因為他已經不在乎這個專案。</p>
+<p class="pull">就算全部自動化，有沒有人在關心，還是決定了一個專案能不能活下去。</p>
+
+<h2><span class="n">05</span>工坊怎麼蓋：三個做法</h2>
+
+<section class="pair">
+<h3><span class="k">一</span>知道什麼時候說「不是這樣做」</h3>
+<div class="col">
+<p>agent 訓練的時候，被獎勵的是把目標完成。但目標完成了，不代表半年後你還會滿意這個軟體。</p>
+<p>他用辛普森家庭裡那台車比喻：每個想得到的功能都裝上去，結果整台車湊不在一起。軟體做大了也很容易這樣。</p>
+<p class="but">他說最挫折的情況，是重要的場合，旁邊的人一有問題就去問 agent，自己已經不懂這個系統在做什麼。所以他會刻意放慢，慢到自己還看得懂。</p>
+</div>
+<p class="take">放慢到自己看得懂，不是落後，是在顧品質。</p>
+</section>
+
+<section class="pair">
+<h3><span class="k">二</span>讓自己留在迴圈裡</h3>
+<div class="col">
+<p>commit 多到讀不完之後，他的做法是：任務做到大約七成，叫 agent 先交一頁 HTML 的執行摘要。</p>
+<p>這一頁就是他確認 agent 有沒有走歪的地方。不用讀完所有 code，也不會完全放手。</p>
+</div>
+<p class="take">讀不完全部，就固定一個檢查點。</p>
+</section>
+
+<section class="pair">
+<h3><span class="k">三</span>少依賴別人的套件，但守住共用的標準</h3>
+<div class="col">
+<p>agent 讓「自己寫一個」變得很容易，少裝一堆套件是好事。但德文有個字叫 Wildwuchs，不受控制地亂長。</p>
+<p>他舉的例子：有人特意做了一個 tar 壓縮檔，用不同的程式去讀，會讀出不一樣的內容。每個人都自己寫一份，大家對同一份規格的理解就開始分岔。</p>
+<p class="but">他也觀察到，現在開源專案裡，大家寧願自己 fork 一份，也不太把修改送回原本的專案。</p>
+</div>
+<p class="take">真正難的不是技術，是大家對同一份規格有共識。</p>
+</section>
+
+<h2><span class="n">06</span>工坊蓋好之後</h2>
+<p>Armin 希望大家把力氣花在更好的軟體上：可以被驗證正確的、跑得更快、更省記憶體的，或用 Rust 這種記憶體安全的語言重寫，而不是再包一個 Electron。</p>
+<p>agent 跑得越來越久，他也提了兩個還沒解完的題目：</p>
+<div class="two">
+<div class="box"><h3>Durable agents</h3><p>可以暫停、之後叫回來接著跑的 agent。等待的時候，agent 和它的 sandbox 都先停下來，不白佔資源。</p></div>
+<div class="box"><h3>Code mode</h3><p>與其把上千個工具全部塞進 context，不如讓 agent 寫一小段 JavaScript，自己安排要呼叫哪些工具。最早是 Cloudflare 提出的做法。</p></div>
+</div>
+
+<h2><span class="n">07</span>對我們來說</h2>
+<p>這場跟前一場「勝率表」講的是同一件事的兩面：agent 跑得越久、做得越多，我們越需要一個看局面的地方。</p>
+<ul>
+<li><b>開新東西之前，先想一下誰會顧它。</b>十分鐘開出來的東西，後面的維護不會跟著變快。</li>
+<li><b>長一點的任務，設一個七成的檢查點。</b>叫 agent 先交一頁摘要，看方向對不對再繼續。</li>
+<li><b>看不懂的時候，放慢是可以的。</b>團隊裡至少要有人懂系統在做什麼，出事的時候才接得住。</li>
+</ul>
+<p class="pull">模型一直變強，但人的注意力沒有變多。把注意力放在值得做好的東西上。</p>
+
+<h2>結尾</h2>
+<p class="q">如果只能挑一件事，讓 AI 幫你做到以前做不到的好，你會挑哪一件？</p>
+
+<footer>
+參考資料：
+<ul>
+<li>原始演講：<a href="https://www.youtube.com/watch?v=JNexz3Tbiu8">Build the Workshop Before the Software Factory — Armin Ronacher, Earendil</a>，AI Engineer Code Summit 2026</li>
+<li>中文整理：<a href="https://www.youtube.com/watch?v=S3OMrsFvAuw">AI懶人報 EP495</a>，2026-11-28</li>
+</ul>
+本頁根據中文整理影片的內容寫成，數字（141 個專案、每天 120 到 190 個 prompt、2.5 分鐘到 14 分鐘以上）以原始演講為準。長條圖為依這些數字自製的示意圖。
+</footer>
+</main>
+</body>
+</html>
