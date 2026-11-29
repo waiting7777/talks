@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>怎麼看 Sentry issue</title>
+<meta name="description" content="打開一個 Sentry issue，照固定順序看三分鐘：次數和人數、版本、tags、stack trace 與 sourcemap、breadcrumbs，最後解決、封存或指派。">
+<style>
+:root{--bg:#fbfaf7;--fg:#1f1f1c;--muted:#6b6a64;--line:#e4e1d8;--card:#fff;--accent:#4f46b8;--go:#2b2a27;--soft:#f3f1ec;--wood:#e3c07e;--grid:#5a4626;--bad:#b4442f;--ok:#2f6f4f}
+@media (prefers-color-scheme:dark){:root{--bg:#141320;--fg:#ecebf2;--muted:#a3a1b4;--line:#2c2a3d;--card:#1c1b2a;--accent:#a49cf5;--go:#ecebf2;--soft:#21203a;--wood:#b8935a;--grid:#3a2c14;--bad:#ec8b76;--ok:#8fd1ac}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:820px;margin:0 auto;padding:48px 16px 80px}
+.back{font-size:.9rem}
+h1{font-size:2.1rem;line-height:1.3;margin:20px 0 8px}
+.meta{color:var(--muted);font-size:.95rem}
+h2{font-size:1.4rem;margin:56px 0 14px;padding-top:12px;border-top:1px solid var(--line)}
+h2 .n{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:.4em}
+.pull{font-size:1.15rem;font-weight:600;margin:20px 0;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+@media (max-width:600px){.two{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.box h3{margin:0 0 6px;font-size:1.02rem}
+.box p{margin:0;color:var(--muted);font-size:.96rem}
+.box b.big{display:block;font-size:1.5rem;color:var(--fg);font-variant-numeric:tabular-nums}
+.pair{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:22px 0;overflow:hidden}
+.pair h3{margin:0;padding:14px 18px;font-size:1.1rem;border-bottom:1px solid var(--line)}
+.pair h3 .k{color:var(--accent);margin-right:.4em}
+.cols{display:grid;grid-template-columns:1fr 1fr}
+@media (max-width:600px){.cols{grid-template-columns:1fr}}
+.col{padding:14px 18px}
+.col+.col{border-left:1px solid var(--line)}
+@media (max-width:600px){.col+.col{border-left:0;border-top:1px solid var(--line)}}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:1px 10px;margin-bottom:6px}
+.tag.go{background:var(--go);color:var(--bg)}
+.tag.sw{background:var(--accent);color:var(--bg)}
+.col p{margin:6px 0;font-size:.97rem}
+.but{color:var(--muted)}
+.take{margin:0;padding:12px 18px;background:var(--soft);border-top:1px solid var(--line);font-weight:700}
+.pair figure{margin:0;padding:14px 18px 4px;border-bottom:1px solid var(--line)}
+figure{margin:22px 0}
+figure svg{display:block;width:100%;height:auto}
+figcaption{color:var(--muted);font-size:.88rem;margin:6px 0 10px}
+.q{font-size:1.15rem;padding:20px 22px;border:1px dashed var(--accent);border-radius:8px;margin:24px 0;font-weight:600}
+a{color:var(--accent)}
+footer{margin-top:56px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px;line-height:1.8}
+footer ul{padding-left:18px;margin:6px 0}
+.s-fg{fill:var(--fg)}.s-mut{fill:var(--muted)}.s-acc{fill:var(--accent)}
+.s-line{stroke:var(--line);stroke-width:1}
+.s-card{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.s-soft{fill:var(--soft)}
+.s-curve{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.s-bad{fill:none;stroke:var(--bad);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.s-badf{fill:var(--bad)}.s-okf{fill:var(--ok)}
+.s-dash{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 5}
+.s-arrow{stroke:var(--accent);stroke-width:3;fill:none}
+text{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif}
+.box+.box,.two+.box{margin-top:12px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.82rem;line-height:1.55;margin:8px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+p code,li code,td code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.88em}
+.box pre{margin:6px 0}
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:var(--muted);font-weight:600;font-size:.88rem}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 16px 10px 52px;margin:8px 0;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:11px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:700;font-size:.85rem;display:grid;place-items:center}
+.steps li b{margin-right:.6em;font-family:ui-monospace,Menlo,monospace;font-size:.9em}
+.q{line-height:2}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">← 技術分享合集</a>
+<h1>打開一個 Sentry issue，從上往下看什麼？</h1>
+<div class="meta">10 分鐘技術分享｜三分鐘判斷：要不要處理、從哪裡下手</div>
+
+<h2><span class="n">01</span>為什麼要會看 issue</h2>
+<p>Sentry 一打開，常常是幾十、幾百個 issue。不知道從哪看，看幾個就關掉了。</p>
+<p>這場只講一件事：<b>點開一個 issue，照固定順序看，三分鐘內回答兩個問題。</b></p>
+<div class="two">
+<div class="box"><h3>要不要處理？</h3><p>影響多少人、是不是新出現的、是不是越來越多。</p></div>
+<div class="box"><h3>從哪裡下手？</h3><p>集中在哪個瀏覽器或頁面、壞在哪一行、壞之前發生了什麼。</p></div>
+</div>
+
+<figure aria-label="issue 頁面的示意：1 標題和次數、2 趨勢和版本、3 tags、4 stack trace、5 breadcrumbs、6 右上角的處理按鈕">
+<svg viewBox="0 0 720 400" role="img">
+<title>issue 頁面看的順序</title>
+<rect class="s-card" x="10" y="10" width="700" height="380" rx="12"/>
+<rect class="s-soft" x="30" y="30" width="470" height="56" rx="8"/>
+<text class="s-acc" x="44" y="64" font-size="18" font-weight="700">1</text><text class="s-fg" x="66" y="64" font-size="15">標題、發生次數、影響人數</text>
+<rect class="s-soft" x="520" y="30" width="170" height="56" rx="8"/>
+<text class="s-acc" x="534" y="64" font-size="18" font-weight="700">6</text><text class="s-fg" x="556" y="64" font-size="15">處理：解決、封存、指派</text>
+<rect class="s-soft" x="30" y="100" width="470" height="70" rx="8"/>
+<text class="s-acc" x="44" y="140" font-size="18" font-weight="700">2</text><text class="s-fg" x="66" y="140" font-size="15">趨勢圖、第一次和最後一次出現、版本</text>
+<rect class="s-soft" x="520" y="100" width="170" height="270" rx="8"/>
+<text class="s-acc" x="534" y="134" font-size="18" font-weight="700">3</text><text class="s-fg" x="556" y="134" font-size="15">Tags 分布</text>
+<rect class="s-acc" x="534" y="156" width="130" height="8" rx="4"/><rect class="s-acc" x="534" y="180" width="90" height="8" rx="4"/><rect class="s-acc" x="534" y="204" width="40" height="8" rx="4"/>
+<rect class="s-soft" x="30" y="184" width="470" height="100" rx="8"/>
+<text class="s-acc" x="44" y="220" font-size="18" font-weight="700">4</text><text class="s-fg" x="66" y="220" font-size="15">Stack trace：壞在哪一行</text>
+<text class="s-mut" x="66" y="248" font-size="13">src/app/list/page.tsx:42</text>
+<rect class="s-soft" x="30" y="298" width="470" height="72" rx="8"/>
+<text class="s-acc" x="44" y="340" font-size="18" font-weight="700">5</text><text class="s-fg" x="66" y="340" font-size="15">Breadcrumbs：壞之前發生了什麼</text>
+</svg>
+<figcaption>issue 頁面的示意，不是真實畫面。新版 Sentry 的排版可能不同，但這幾塊都在。</figcaption>
+</figure>
+
+<h2><span class="n">02</span>先看上面：值不值得處理</h2>
+<ul>
+<li><b>標題：</b>錯誤類型加訊息，例如 <code>TypeError: Cannot read properties of undefined</code>。先猜一下是哪一類問題。</li>
+<li><b>次數和人數要一起看。</b>一個人觸發 500 次，跟 500 個人各觸發 1 次，是完全不同的問題。人數比次數重要。</li>
+<li><b>趨勢圖：</b>是一直都有、突然暴增，還是慢慢變多？</li>
+<li><b>第一次出現在哪個版本：</b>如果是上一版才出現，很可能是最近的改動造成的，範圍一下就縮小了。</li>
+<li><b>環境：</b>先只看 production。測試環境的錯誤混在一起，會誤判嚴重程度。</li>
+</ul>
+<p class="pull">人數多、新版本才出現、還在增加：先處理這種。</p>
+
+<h2><span class="n">03</span>看 tags：問題集中在哪</h2>
+<p>tags 是這個 issue 所有事件的分布。不平均的地方，通常就是線索。</p>
+<div class="tbl"><table>
+<thead><tr><th>看到</th><th>可能代表</th></tr></thead>
+<tbody>
+<tr><td><code>browser</code> 幾乎都是 Safari</td><td>瀏覽器相容性問題，用 Safari 重現</td></tr>
+<tr><td><code>url</code> 集中在某一頁</td><td>那一頁的資料或元件有問題</td></tr>
+<tr><td><code>release</code> 都是同一版</td><td>那一版的改動造成的，去看那版的 diff</td></tr>
+<tr><td><code>user</code> 只有一兩個人</td><td>可能是特定帳號的資料，先不急</td></tr>
+<tr><td>分布很平均</td><td>比較像共用的程式或後端問題</td></tr>
+</tbody>
+</table></div>
+
+<h2><span class="n">04</span>看 stack trace：壞在哪一行</h2>
+<p>先切到只看自己的 code（In App），把框架和套件的那幾層收起來。</p>
+<p>這一段準不準，全看 <b>sourcemap 有沒有上傳成功</b>：</p>
+<div class="two">
+<div class="box"><h3>沒有 sourcemap</h3><pre><code>at e (chunks/app-3f9a1c.js:1:48213)
+at t (chunks/app-3f9a1c.js:1:9921)</code></pre><p>只看得到打包壓縮後的 code，只能猜。</p></div>
+<div class="box"><h3>有 sourcemap</h3><pre><code>at formatPrice (src/lib/price.ts:42:18)
+at ProductCard (src/components/ProductCard.tsx:27)</code></pre><p>直接對到原始檔和行數，還能看到前後幾行 code。</p></div>
+</div>
+<p>Next.js 用官方的 <code>withSentryConfig</code>，build 的時候會自動上傳 sourcemap。上傳完可以刪掉，不要讓 sourcemap 公開出去：</p>
+<pre><code>// next.config.ts
+export default withSentryConfig(nextConfig, {
+  org: 'your-org',
+  project: 'your-project',
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  sourcemaps: { deleteSourcemapsAfterUpload: true },
+})</code></pre>
+<p>某個 issue 還是看到壓縮後的 code，照官方的<a href="https://docs.sentry.io/platforms/javascript/guides/nextjs/sourcemaps/troubleshooting_js/">疑難排解</a>一項一項對：sourcemap 有沒有真的上傳、檔案裡有沒有注入 debug ID、上線的檔案和上傳的是不是同一次 build。</p>
+
+<h2><span class="n">05</span>看 breadcrumbs：壞之前發生了什麼</h2>
+<p>breadcrumbs 是錯誤發生前，使用者和程式做了哪些事。很多時候，真正的原因在更前面：</p>
+<ol class="steps">
+<li><b>navigation</b>進到 <code>/list</code></li>
+<li><b>ui.click</b>點了「篩選」</li>
+<li><b>fetch</b><code>GET /api/items?type=a</code> 回 500</li>
+<li><b>error</b><code>TypeError: Cannot read properties of undefined</code></li>
+</ol>
+<p>看 stack trace 會以為是前端的 bug，看 breadcrumbs 才知道是 API 先回了 500，前端沒處理錯誤的情況。修法可能是兩邊都要改。</p>
+<p class="pull">stack trace 告訴你在哪裡壞，breadcrumbs 告訴你為什麼壞。</p>
+
+<h2><span class="n">06</span>看完之後：處理掉，不要讓它一直掛著</h2>
+<ul>
+<li><b>Resolve（解決）：</b>修好了就按，可以選「下一版解決」。之後同樣的錯誤又出現，Sentry 會標成 regression，重新打開。</li>
+<li><b>Archive（封存）：</b>確定不用處理的，例如使用者的瀏覽器外掛造成的錯誤，就封存。可以選「變嚴重時再打開」，不會永遠消失。</li>
+<li><b>Assign（指派）：</b>知道該給誰，就指派。設好 ownership rules，可以照檔案路徑自動指派。</li>
+<li><b>Merge（合併）：</b>同一個原因被拆成好幾個 issue，就合併，次數和人數才算得準。</li>
+</ul>
+<p>issue 列表會越來越乾淨，下次打開，看到的就是真正需要處理的。</p>
+
+<h2><span class="n">07</span>交給 AI 之前</h2>
+<p>上面這幾塊，就是 AI 判斷原因需要的資料。我自己試過：sourcemap 有上傳成功，把 issue 和 repo 一起給 AI，它找原因找得蠻準的；沒有 sourcemap，它也只能猜。</p>
+<p>所以順序是：先把 sourcemap、release、環境這些基本設定弄好，人看得懂，AI 才看得懂。要不要處理、怎麼排優先順序，還是人決定。</p>
+
+<h2>三分鐘檢查表</h2>
+<div class="q">
+1. 影響多少人？是不是新版本才出現？<br>
+2. tags 有沒有集中在某個瀏覽器、頁面、版本？<br>
+3. stack trace 有沒有對到原始檔？<br>
+4. breadcrumbs 裡，壞之前發生了什麼？<br>
+5. 解決、封存、指派，選一個。
+</div>
+
+<footer>
+參考資料：
+<ul>
+<li><a href="https://docs.sentry.io/product/issues/issue-details/">Sentry Docs：Issue Details</a></li>
+<li><a href="https://docs.sentry.io/product/issues/states-triage/">Sentry Docs：Issue States and Triage</a></li>
+<li><a href="https://docs.sentry.io/platforms/javascript/guides/nextjs/sourcemaps/">Sentry Docs：Next.js Source Maps</a></li>
+<li><a href="https://docs.sentry.io/product/issues/ownership-rules/">Sentry Docs：Ownership Rules</a></li>
+<li><a href="https://docs.sentry.io/platforms/javascript/guides/nextjs/sourcemaps/troubleshooting_js/">Sentry Docs：Troubleshooting Source Maps</a></li>
+</ul>
+頁面示意圖、stack trace 和 breadcrumbs 範例為自製，不是真實系統資料。
+</footer>
+</main>
+</body>
+</html>
