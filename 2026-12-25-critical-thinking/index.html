@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交給 agent 之後</title>
+<meta name="description" content="整理 Addy Osmani 的文章 Critical thinking when agents do the work：工作交給 agent 之後，哪些事還是要自己想。交辦、照單全收、放棄的光譜，六個自問的問題，綠勾勾證明了什麼，以及日常可以做的小習慣。">
+<style>
+:root{--bg:#fbfaf7;--fg:#1f1f1c;--muted:#6b6a64;--line:#e4e1d8;--card:#fff;--accent:#4f46b8;--soft:#f3f1ec;--bad:#b4442f;--ok:#2f6f4f;--mid:#b07d1e}
+@media (prefers-color-scheme:dark){:root{--bg:#141320;--fg:#ecebf2;--muted:#a3a1b4;--line:#2c2a3d;--card:#1c1b2a;--accent:#a49cf5;--soft:#21203a;--bad:#ec8b76;--ok:#8fd1ac;--mid:#e0b45c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:820px;margin:0 auto;padding:48px 16px 80px}
+.back{font-size:.9rem}
+h1{font-size:2.1rem;line-height:1.3;margin:20px 0 8px}
+.meta{color:var(--muted);font-size:.95rem}
+h2{font-size:1.4rem;margin:56px 0 14px;padding-top:12px;border-top:1px solid var(--line)}
+h2 .n{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:.4em}
+.pull{font-size:1.15rem;font-weight:600;margin:20px 0;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+@media (max-width:600px){.two{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.box h3{margin:0 0 6px;font-size:1.02rem}
+.box p{margin:0;color:var(--muted);font-size:.96rem}
+.box+.box,.two+.box{margin-top:12px}
+.qs{list-style:none;padding:0;margin:16px 0;counter-reset:q}
+.qs li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px 14px 56px;margin:10px 0;position:relative;counter-increment:q}
+.qs li::before{content:counter(q);position:absolute;left:18px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.qs b{display:block;font-size:1.05rem}
+.qs span{color:var(--muted);font-size:.96rem}
+.spec{margin:18px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.lvl{display:grid;grid-template-columns:120px 1fr;border-top:1px solid var(--line)}
+.lvl:first-child{border-top:0}
+.lvl .k{padding:14px 16px;font-weight:700;border-left:6px solid var(--ok)}
+.lvl.m .k{border-left-color:var(--mid)}
+.lvl.b .k{border-left-color:var(--bad)}
+.lvl .v{padding:14px 16px;font-size:.97rem}
+.lvl .v small{display:block;color:var(--muted);font-size:.9rem}
+@media (max-width:600px){.lvl{grid-template-columns:1fr}.lvl .k{padding-bottom:0}}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;font-size:.95rem}
+.steps span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.steps i{color:var(--muted);font-style:normal;align-self:center}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;font-size:.88rem;line-height:1.7;white-space:pre-wrap}
+.q{font-size:1.15rem;padding:20px 22px;border:1px dashed var(--accent);border-radius:8px;margin:24px 0;font-weight:600}
+.take{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:600px){.take{grid-template-columns:1fr}}
+.take li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:.96rem}
+.take li b{display:block}
+a{color:var(--accent)}
+footer{margin-top:56px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px;line-height:1.8}
+footer ul{padding-left:18px;margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">← 技術分享合集</a>
+<h1>交給 agent 之後，哪些事還是要自己想？</h1>
+<div class="meta">10 到 15 分鐘技術分享｜整理 Addy Osmani 的文章〈Critical thinking when agents do the work〉</div>
+
+<h2><span class="n">01</span>好用，所以容易放鬆</h2>
+<p>作者 Addy Osmani 長期在 Google 做 Chrome 和網頁效能相關的工作，寫過不少前端的書。他先講清楚：他自己很愛用 agent，同時開好幾個 session 跑，這篇不是叫大家少用。</p>
+<p>他想講的是另一件事。以前我們從「問題」走到「答案」，中間有一段時間要自己想，很多判斷是在那段時間長出來的。現在那段時間只剩幾秒鐘。</p>
+<p>而且模型越好，這件事越難察覺。明顯的錯越來越少，大部分輸出寫得漂亮、也大致正確，正因為這樣，它不會逼你多看一眼。</p>
+<div class="two">
+<div class="box"><h3>agent 可以開很多個</h3><p>同時跑五個 session 都沒問題。</p></div>
+<div class="box"><h3>看結果的人只有一個</h3><p>不管開幾個，最後檢查的眼睛還是只有你這一雙。</p></div>
+</div>
+<p>他也很誠實地說：agent 的工作流程很舒服。忙的時候拿到又快、又順、大多是對的答案，是一種放鬆，所以戒心也容易跟著放下來。</p>
+<p class="pull">預設情況下，沒有任何東西會逼你思考。這件事要自己放進每天的流程裡。</p>
+
+<h2><span class="n">02</span>交辦、照單全收、放棄</h2>
+<p>他把人和 AI 的關係想成一條光譜，從上到下：</p>
+<div class="spec" role="list">
+<div class="lvl" role="listitem"><div class="k">交辦</div><div class="v">把事情交給 AI 做，但結果還是你的。你知道它做了什麼，被問得出來。<small>作者說他整天都在這樣用，也建議大家這樣用。</small></div></div>
+<div class="lvl m" role="listitem"><div class="k">照單全收</div><div class="v">AI 的輸出直接變成你下一步的輸入。它原本只是一個假設，現在被當成定論。</div></div>
+<div class="lvl b" role="listitem"><div class="k">放棄</div><div class="v">AI 的輸出不知不覺變成你自己的想法，你不覺得需要檢查。<small>「cognitive surrender」這個詞來自華頓商學院的 Steven Shaw 和 Gideon Nave。</small></div></div>
+</div>
+<p>往下滑的過程很難發現，因為每一步都很小、都說得過去：</p>
+<div class="steps"><span>上一個答案讀得很仔細</span><i>→</i><span>這一個掃過去</span><i>→</i><span>下一個只看架構</span><i>→</i><span>被問到某一行，答不出來</span></div>
+<p>他給的分界很簡單：</p>
+<p class="pull">一個問題就算讓你的 agent 幫忙，你也解釋不出答案，那這件事已經不是你的了。</p>
+
+<h2><span class="n">03</span>平常看不出來，要改的時候才發現</h2>
+<p>這種「已經不懂了」的狀態，平常完全看不出來。code 看起來很乾淨，測試也都過。要等到某天要改這個系統，才發現沒有人懂它。</p>
+<p>有人把這叫做 comprehension debt，理解上的債。Margaret-Anne Storey 也寫過團隊版本：一個團隊對共用系統「應該怎麼運作」的共同理解，慢慢被侵蝕掉。不只 code，一份規格只讀了目錄就簽核，也是一樣的事。</p>
+<p>不過作者也說，他不是要大家做不可能的事。現代的大型專案，沒有人能把整個系統記在腦子裡。他引用 Claude Code 團隊的做法：需要理解哪一塊，就請 agent 解釋那一塊，用到的時候再重建理解。</p>
+<p class="pull">不用把整個系統記在腦裡，只要知道自己哪裡不懂，需要的時候補得回來。</p>
+<p>所以也不是每件事都要自己想。他自己錄課程時，要從三間評價差不多的飯店選一間當場地，沒時間看完所有評論，就直接讓 AI 決定，結果也沒問題。但這些他不會交出去：</p>
+<div class="two">
+<div class="box"><h3>可以整個交出去</h3><p>錯了代價很小的事。三間差不多的飯店選一間。</p></div>
+<div class="box"><h3>推理留在自己手上</h3><p>錢怎麼投資、孩子的生涯怎麼建議；工作上要做什麼、改動會影響哪些使用者、能不能上線。</p></div>
+</div>
+<p class="pull">錯了代價小的，可以交出去；後果會由別人承擔的，推理留在自己手上。</p>
+
+<h2><span class="n">04</span>交出去之前，問自己的六個問題</h2>
+<p>以前不知道自己怎麼想的時候，他會回到一張很基本的清單：我在解對的問題嗎？解法對嗎？有證據支持結論嗎？怎麼知道做完了？寫出來看起來很幼稚，但它逼你去想平常會漏掉的面向。現在很容易直接跳過，直接問 agent 該怎麼做。這是他現在的版本：</p>
+<ol class="qs">
+<li><b>問之前，我有先猜一個答案嗎？</b><span>不管多爛的猜測都可以，之後隨時能改。但讀過一篇寫得很好的回答之後，就很難想像其他可能了。完全沒頭緒的話，把你知道的給模型，請它找出你不知道自己不知道的地方。</span></li>
+<li><b>我是請它幫我想，還是請它替我想？</b><span>兩種都可以，只要自己知道現在是哪一種。</span></li>
+<li><b>要怎樣，這個答案才會是錯的？</b><span>然後去查。模型說自己有多確定，遠不如一個你真的能跑的測試。</span></li>
+<li><b>我聽過反方的說法嗎？</b><span>比較開放的題目，他會請不只一個模型站在反方論證，再自己看完、自己下結論。比較花時間，但會更懂這個題目。</span></li>
+<li><b>在要維護它的人面前，我敢為這個背書嗎？</b><span>code 和其他交出去的東西都一樣。他認為這是「說得出口、負得起責任」的標準。</span></li>
+<li><b>我有哪些事已經不練了？</b><span>也許是一些例行的 debug。放掉一些沒關係，但希望是自己選的，不是不知不覺。</span></li>
+</ol>
+
+<h2><span class="n">05</span>綠勾勾只證明一件事</h2>
+<p>作者最近寫很多「驗證」的題目。他認為瓶頸已經從「寫出來」移到「確定是對的」。給 agent 驗證自己的方法，像是 end-to-end 測試、property 測試、真的去操作 app，它就能改、跑、讀結果、再改，全部做完你才需要看。Claude Code 的 Boris Cherny 也說過類似的話：給 Claude 一個驗證自己工作的方法。</p>
+<p>但驗證也可以被「放棄」。原本的問題是「有證據支持我的結論嗎？」，不知不覺變成「CI 有沒有綠？」</p>
+<ul>
+<li>agent 讓寫測試變得很容易，所以會看到很多綠色。</li>
+<li>如果測試和功能是用同一個錯誤的理解寫出來的，測試一樣會過。</li>
+<li>一個綠勾勾只證明一個性質，很容易被想成它什麼都檢查了。</li>
+</ul>
+<p class="pull">看到綠燈，先問它證明了什麼，再問它沒證明什麼。</p>
+<p>他的幾個具體做法：</p>
+<div class="two">
+<div class="box"><h3>先定義「驗證過」</h3><p>做之前就講好什麼叫完成。做完才定義的話，什麼結果都會被合理化。</p></div>
+<div class="box"><h3>終點要摸得到</h3><p>一個過了的測試、一張截圖、一段 log 或 trace，而不是「看起來做完了」。</p></div>
+<div class="box"><h3>先看它跑了什麼</h3><p>agent 說做完時，先看它實際執行的指令和輸出，再看摘要。</p></div>
+<div class="box"><h3>最後問一句</h3><p>「我有漏掉什麼嗎？」聽起來很蠢，但他說常常會再冒出兩三件事。</p></div>
+</div>
+<p>也不用每件事都做到這麼深，知道什麼時候要深入本身就是一種能力。他引用 Claude Code 團隊談 code review 的一句話：</p>
+<p class="pull">如果你說不出這些檢查會漏掉什麼，就請人好好 review，而不是快速按通過。</p>
+<p>這也不只用在 code。agent 幫你整理了五十通客戶電話，就去翻兩三份原始紀錄，確認摘要沒寫錯；你的建議靠某個數字成立，就去確認那個數字算得對。</p>
+
+<h2><span class="n">06</span>讀它幫你做的決定</h2>
+<p>他舉了一個很常見的場景：agent 交了一個 600 行的 PR。你大概看了一下結構，沒有每行讀，變數名稱看起來合理，測試也過了，就按了 approve。</p>
+<p>可是中間某處，transaction 的順序被調了一下，或某個邊界情況的預設值被反過來。你確實 review 了，但只看到了你本來就知道要找的東西。</p>
+<p>寫 code 和 review code 是兩種不同的能力，review 到某個程度就會變成蓋章。他的建議是：把 diff 當成不是 AI 寫的來讀，然後再往 diff 後面看 agent 幫你做了哪些決定。一個長 session 裡，它會替你做很多小決定：</p>
+<ul>
+<li>預設值選了什麼</li>
+<li>哪些事被它判定為不在範圍內</li>
+<li>兩個需求衝突時，它重新詮釋了哪一個</li>
+</ul>
+<p>「一切順利」的摘要裡看不到這些，所以要直接請它列出它做的決定和假設。然後考考自己：隨便挑幾行，問自己這行在幹嘛。如果是文件，就闔起來，試著憑記憶寫出主要論點。</p>
+<p>他也分享一個有人在用的習慣：長 session 結束時，請 Claude 寫一份這次改動的報告，最後附一份小考，規則是「全對才 merge」。</p>
+<pre>請整理這次的改動：
+1. 改了哪些檔案、各自為什麼改
+2. 你替我做了哪些決定和假設（預設值、範圍、需求衝突時怎麼取捨）
+3. 你沒有驗證到的地方
+4. 最後出 5 題小考，考我對這次改動的理解</pre>
+<p class="pull">理解你交出去的東西，理解到可以為它辯護。因為總有一天會有人問。</p>
+<p>agent 也可以反過來幫你顧注意力。作者維護的開源專案收到很多 PR，他用 agent 先分類：哪些進來了、哪些跟專案規範衝突、哪些可能需要他看。他很少讓 agent 自己下結論，但它能把範圍縮小，讓他把力氣放在「這個改動是不是在解對的問題」上。</p>
+
+<h2><span class="n">07</span>量比你看得完的還多</h2>
+<p>作者叫這個 orchestration tax：agent 產出的量，和你願意掛上自己名字的量，兩者之間的差距。</p>
+<p>如果做完的東西堆得比你看得完還快，再多開一個 session 也沒有幫助。他給兩個方向：把檢查做得更嚴，讓更少東西需要你親自看；或者慢下來。</p>
+<p class="pull">產出多到你負責不了的時候，你已經不是在 review，是在祈禱。</p>
+
+<h2><span class="n">08</span>你的 prompt 反映你懂多少</h2>
+<p>人的思考還在，只是位置變了：以前在中間，現在在前面和後面。前面是任務描述和 context，後面是看結果。所以他把好好寫 prompt 也算成一種思考能力。</p>
+<p>以前你提了一個不清楚的需求，會有人問你：「這裡是什麼意思？」你才發現自己其實還沒想清楚。agent 通常不會在這裡攔你，它會把你沒講的部分補起來，交回一個看起來完成的東西，但背後的想法還是模糊的。</p>
+<p>作者叫這個 intent debt：目標、限制和理由沒有寫下來，散落在你沒親手寫的東西裡。跟其他債不一樣，這筆債別人沒辦法幫你還，意圖只能來自你自己。</p>
+<p class="pull">如果你沒辦法把需求講清楚，可能是它在你腦中也還不清楚。</p>
+<p>Andy Clark 區分過「把事情委派給 AI」和「跟 AI 協作」。協作的時候，你的 prompt 讓輸出變好，輸出又讓你下一個 prompt 更清楚，你對問題的理解也跟著變清楚。</p>
+<div class="two">
+<div class="box"><h3>先用自己的話寫一段需求</h3><p>寫出對象是誰、什麼不在範圍內、怎樣算完成。</p></div>
+<div class="box"><h3>改兩輪還不對，就重寫</h3><p>第二輪修正還到不了，就別再微調，回去重寫 prompt。</p></div>
+<div class="box"><h3>請 agent 反問你</h3><p>不清楚的地方，請它訪談你。結束時如果你自己對問題更清楚了，這次就算成功。</p></div>
+<div class="box"><h3>小心摘要的摘要</h3><p>每個 agent 都只拿上一個的摘要，傳到第三個時，已經沒人讀過原始文件。</p></div>
+</div>
+<p>輸出也一樣要有自己的標準。現在所有東西都排版漂亮、語氣肯定，「看起來很精緻」已經不是品質的訊號。他說自己用 AI 做的很多東西都沒拿出來，因為達不到他的標準。不夠好的時候，把原因寫進共用設定、hook 或測試，讓它下次不再發生，品味就是這樣累積起來的。</p>
+
+<h2><span class="n">09</span>「模型以後會比我更會抓錯啊」</h2>
+<p>作者自己也覺得，很多偵測的工作確實會越來越交給 agent。但他認為這件事還是重要，因為最後總要有一個人為上線的東西負責。</p>
+<p>要多信任 agent，本身就是一個判斷。模型會錯的地方一直在變，要保持判斷準確，就得繼續看它的成果。Anthropic 研究自家工程師的報告也提到這個矛盾：</p>
+<p class="pull">要監督 Claude，需要的正是那些可能因為過度使用 AI 而退化的寫程式能力。</p>
+<p>還有一些問題，再好的模型也不會替你回答：要做什麼？為什麼值得做？會影響誰？願意犧牲什麼？agent 可以陪你想，但答案還是你的。</p>
+<p class="pull">工作可以交出去，很多檢查也可以交出去，責任交不出去。</p>
+
+<h2><span class="n">10</span>日常可以做的小事</h2>
+<p>作者說不用全部照做，挑適合自己流程的就好：</p>
+<ul>
+<li><b>一週一次，不用 agent 寫一點東西</b>，或做一件「忘了怎麼做會很麻煩」的事。他說這是校準，不是道德問題。</li>
+<li><b>一個月一次，記下自己已經不做的事</b>，然後決定哪些放掉沒關係。他舊文章裡的一個問題到現在還適用：如果 AI 不存在，你會有多迷失？</li>
+<li><b>遇到看不懂的，花一點時間弄懂</b>，而不是貼一句解釋就帶過，這樣才知道它放在哪裡。</li>
+<li><b>好好檢查 AI 的成果是真的工作</b>，不是免費的。把它當成正式的工作項目排進去，才真的會被做到。</li>
+</ul>
+<p>不再練習的能力會消失，而且可能比你想的還快。不願意放掉的，就持續用它。</p>
+<p>最後他整理成八條：</p>
+<ul class="take">
+<li><b>有意識地設定</b>讓 agent 考你、問你、給你看證據，但要你先設定好。</li>
+<li><b>誠實看自己在光譜的哪裡</b>借助 agent 也解釋不出來，就是已經交出去了。</li>
+<li><b>先有假設</b>問之前先猜，猜錯也沒關係。</li>
+<li><b>綠勾勾只代表一件事</b>它檢查了什麼？沒檢查什麼？</li>
+<li><b>找證據</b>先讀它跑了什麼、回了什麼，再讀摘要。</li>
+<li><b>讀它做的決定</b>它替你決定了什麼？</li>
+<li><b>好好寫 prompt</b>寫法反映你對問題的理解。</li>
+<li><b>設一條線並守住</b>不願意掛名的，就不交出去。</li>
+</ul>
+<p>如果只想試一件事，他建議這個：</p>
+<p class="pull">問之前，先寫下你覺得會發生什麼；agent 做完之後，寫下一件它沒檢查到的事。</p>
+
+<h2>結尾</h2>
+<p class="q">最近一次你直接採用 agent 的結果，如果有人問你為什麼這樣做，你答得出來嗎？</p>
+
+<footer>
+參考資料：
+<ul>
+<li>原文：Addy Osmani，<a href="https://x.com/addyosmani/status/2117512471930167377">Critical thinking when agents do the work</a>，2026-11-03</li>
+<li>文中引用：Shaw &amp; Nave，<a href="https://ssrn.com/abstract_id=6097646">cognitive surrender</a>；Margaret-Anne Storey，<a href="https://margaretstorey.com/blog/2026/02/09/cognitive-debt/">cognitive debt</a>；Anthropic，<a href="https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic">How AI is transforming work at Anthropic</a></li>
+<li>作者的相關文章：<a href="https://addyosmani.com/blog/cognitive-surrender/">Cognitive surrender</a>、<a href="https://addyosmani.com/blog/orchestration-tax/">Orchestration tax</a>、<a href="https://addyosmani.com/blog/intent-debt/">Intent debt</a>、<a href="https://addyo.substack.com/p/agentic-verification">Agentic verification</a></li>
+</ul>
+本頁是原文的中文整理，引句為意譯。小考 prompt 是依文中描述的做法自己寫的範例。
+</footer>
+</main>
+</body>
+</html>
