@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>不會過期的 AI 技能</title>
+<meta name="description" content="整理 IBM Technology 的影片 7 AI Skills You Actually Need：不追新工具，練七個不會過期的習慣。知道模型能做什麼、把問題問準、來回討論、回去查原文、比對答案、自己做決定、知道哪些不交出去。">
+<style>
+:root{--bg:#fbfaf7;--fg:#1f1f1c;--muted:#6b6a64;--line:#e4e1d8;--card:#fff;--accent:#4f46b8;--soft:#f3f1ec;--bad:#b4442f;--ok:#2f6f4f;--mid:#b07d1e}
+@media (prefers-color-scheme:dark){:root{--bg:#141320;--fg:#ecebf2;--muted:#a3a1b4;--line:#2c2a3d;--card:#1c1b2a;--accent:#a49cf5;--soft:#21203a;--bad:#ec8b76;--ok:#8fd1ac;--mid:#e0b45c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:820px;margin:0 auto;padding:48px 16px 80px}
+.back{font-size:.9rem}
+h1{font-size:2.1rem;line-height:1.3;margin:20px 0 8px}
+.meta{color:var(--muted);font-size:.95rem}
+h2{font-size:1.4rem;margin:56px 0 14px;padding-top:12px;border-top:1px solid var(--line)}
+h2 .n{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:.4em}
+.pull{font-size:1.15rem;font-weight:600;margin:20px 0;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+@media (max-width:600px){.two{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.box h3{margin:0 0 6px;font-size:1.02rem}
+.box p{margin:0;color:var(--muted);font-size:.96rem}
+.box+.box,.two+.box{margin-top:12px}
+.qs{list-style:none;padding:0;margin:16px 0;counter-reset:q}
+.qs li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px 14px 56px;margin:10px 0;position:relative;counter-increment:q}
+.qs li::before{content:counter(q);position:absolute;left:18px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.qs b{display:block;font-size:1.05rem}
+.qs span{color:var(--muted);font-size:.96rem}
+.spec{margin:18px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.lvl{display:grid;grid-template-columns:120px 1fr;border-top:1px solid var(--line)}
+.lvl:first-child{border-top:0}
+.lvl .k{padding:14px 16px;font-weight:700;border-left:6px solid var(--ok)}
+.lvl.m .k{border-left-color:var(--mid)}
+.lvl.b .k{border-left-color:var(--bad)}
+.lvl .v{padding:14px 16px;font-size:.97rem}
+.lvl .v small{display:block;color:var(--muted);font-size:.9rem}
+@media (max-width:600px){.lvl{grid-template-columns:1fr}.lvl .k{padding-bottom:0}}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;font-size:.95rem}
+.steps span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.steps i{color:var(--muted);font-style:normal;align-self:center}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;font-size:.88rem;line-height:1.7;white-space:pre-wrap}
+.q{font-size:1.15rem;padding:20px 22px;border:1px dashed var(--accent);border-radius:8px;margin:24px 0;font-weight:600}
+.take{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:600px){.take{grid-template-columns:1fr}}
+.take li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:.96rem}
+.take li b{display:block}
+a{color:var(--accent)}
+footer{margin-top:56px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px;line-height:1.8}
+footer ul{padding-left:18px;margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">← 技術分享合集</a>
+<h1>新工具追不完，哪些 AI 技能不會過期？</h1>
+<div class="meta">10 到 12 分鐘技術分享｜整理 IBM Technology 的影片〈7 AI Skills You Actually Need〉，講者 Bri Kopecki</div>
+
+<h2><span class="n">00</span>新工具追不完</h2>
+<p>每個月一個新模型，每週一個新工具，滑一下動態就覺得自己已經落後了。講者說她常被問「我需要哪些 AI 技能？」，但她自己不太焦慮，因為用 AI 跟在真實世界做事很像：不用什麼都懂，要的是一小組技能和好的直覺。</p>
+<p>她工作之外會去照顧馬。馬很快就會教你一件事：看清楚眼前是什麼，而不是你希望它是什麼。她說這正好是用 AI 最需要的能力。</p>
+<div class="two">
+<div class="box"><h3>不教工具</h3><p>工具會過期。</p></div>
+<div class="box"><h3>不教範本</h3><p>範本過期得更快。</p></div>
+</div>
+<p class="pull">只講每次模型換代之後都還留得下來的習慣。</p>
+<p>七個技能裡有一條故事線：她幫客戶做的一份定價分析，會在技能三、四、六反覆出現。</p>
+
+<h2><span class="n">01</span>知道模型實際能做什麼</h2>
+<p>模型做的事是預測，有時候預測得很漂亮。但它不知道你的環境、你的資料，也不知道自己什麼時候超出能力範圍，而且還是會很有把握地回答。</p>
+<p>她說判斷錯有兩個方向：覺得 AI 能取代整個團隊的人錯了，覺得它只是玩具的人也錯了，兩邊都會吃虧。</p>
+<p class="pull">你能具體說出它擅長什麼、不擅長什麼、什麼時候不可靠嗎？說不出來，後面每一步都會不穩。</p>
+<p>她保持準確的方法很普通：讀模型的官方文件，再拿文件跟發表會上講的對照。對工程師來說，就是新模型出來先看 release note 和已知限制，不要只看社群上的 demo。</p>
+
+<h2><span class="n">02</span>把問題問準</h2>
+<p>問得模糊，答案就模糊。以前學校獎勵背出正確答案，現在會問對問題的人跑得比較快。</p>
+<p>準的問題有三樣：context、限制、怎樣算完成。</p>
+<div class="two">
+<div class="box"><h3>模糊</h3><p>幫我寫一份報告。</p></div>
+<div class="box"><h3>準</h3><p>誰會讀、他讀完要做什麼決定、他最在意的三件事，限一頁。</p></div>
+</div>
+<p>同一個模型，答案會差很多。她有一個不用花任何成本的習慣：</p>
+<p class="pull">按 enter 之前問自己：一個聰明但完全不認識你的人，拿到這段話能直接開工嗎？模型就是那個聰明的陌生人。</p>
+<p>開票、寫 PR 描述，其實也是同一個標準。</p>
+
+<h2><span class="n">03</span>來回討論，不是搜尋</h2>
+<p>大部分人把 AI 當成比較有禮貌的 Google：問一次、拿到答案、複製貼上。她說這樣大部分的價值都沒拿到。</p>
+<p>一起工作是來回的：對草稿有反應、往回推、說「對象不對」「給我反方論點」。第二版比第一版好，第五版比第二版好。</p>
+<div class="steps"><span>第一版：空泛的顧問腔</span><i>→</i><span>挑戰這個假設</span><i>→</i><span>換一種方式分群</span><i>→</i><span>反駁你自己的結論</span></div>
+<p>這是她的定價分析。推了三輪之後，才變成真的有用的東西。</p>
+<p class="pull">價值不在第一個答案，在來回的過程。</p>
+<p>不過產出越多，裡面錯的東西也越多，所以接著是下一個技能。</p>
+
+<h2><span class="n">04</span>回去查原文</h2>
+<p>AI 不只是有時候會錯，而是錯的時候也很有自信。排版一樣漂亮、語氣一樣流暢，沒有一種字體專門標示「這段是我編的」。</p>
+<p>同一份定價分析裡，有一個競爭對手的價格，有具體數字、附了來源，看起來很合理。她點進去看，來源是真的，但那個數字根本不在裡面，差點就放進交給客戶的報告。</p>
+<p>她說驗證是一種技能，不是一種感覺：</p>
+<div class="two">
+<div class="box"><h3>先查撐住決定的</h3><p>數字、人名、日期、引言，任何在會議上講錯會很尷尬的東西。</p></div>
+<div class="box"><h3>自己打開來源</h3><p>請模型給來源，然後自己點進去找到那句話。</p></div>
+</div>
+<div class="box"><h3>重要的事換一個管道</h3><p>問一個人、查資料庫，或回到原始文件。</p></div>
+<p>上一場 <a href="../2026-12-18-sentry-issue/">AI 怎麼看一個 Sentry issue</a> 也是同一件事：AI 說錯在第幾行，就用 sourcemap 對回原始檔，看那一行是不是真的這樣寫。</p>
+
+<h2><span class="n">05</span>比對不同答案</h2>
+<p>同一題問兩個模型，或同一個模型換個問法再問一次，再拿自己的經驗對照。</p>
+<div class="two">
+<div class="box"><h3>答案一致</h3><p>信心可以提高一點。</p></div>
+<div class="box"><h3>答案分歧</h3><p>不是雜訊，是在告訴你哪裡還需要好好想。</p></div>
+</div>
+<p class="pull">這是七個技能裡唯一 AI 不能替你做的，因為 AI 本身就是其中一個來源，總要有人站在所有來源上面來衡量。</p>
+
+<h2><span class="n">06</span>沒有標準答案時，自己做決定</h2>
+<p>有時候每個來源都查過了，還是沒有正確答案，只有取捨：現在上線還是再等等？接穩定的客戶，還是賭有風險的那個？沒有一份資料裡寫著答案，總要有人承擔後果，所以這才叫判斷。</p>
+<p>請模型做判斷，它不會真的衡量，它會表演衡量：列出一份很平衡的優缺點，然後兩邊都說好，因為它被訓練成要好相處。</p>
+<p>她的定價分析就卡在這裡。兩個可行的策略，模型兩個都熱情支持，但最後總要給客戶一個建議。</p>
+<p class="pull">用 AI 把取捨攤開，它很擅長；然後闔上筆電，自己決定。</p>
+<p>上一場 <a href="../2026-12-25-critical-thinking/">交給 agent 之後，哪些事還是要自己想</a> 講的「責任交不出去」，也是這件事。</p>
+
+<h2><span class="n">07</span>知道哪些事不交出去</h2>
+<p>問題不只是 AI 能做什麼，還有它做得到、但不該由它做的事。她說這張清單比想像中更「人」：</p>
+<div class="steps"><span>品味</span><span>倫理</span><span>在場</span><span>信任</span><span>做決定並扛起來</span></div>
+<p>尤其是信任。沒有人會跟你的 chatbot 建立關係，他們是跟你：會出現、說到做到、出狀況的時候負責。</p>
+<p class="pull">把這些交出去，不是把工作自動化，是把自己自動化到會議室外面。</p>
+
+<h2>七個技能一覽</h2>
+<ul class="take">
+<li><b>1. 知道模型能做什麼</b>說得出擅長、不擅長、不可靠的地方。</li>
+<li><b>2. 把問題問準</b>context、限制、怎樣算完成。</li>
+<li><b>3. 來回討論</b>挑戰假設、換分法、請它反駁自己。</li>
+<li><b>4. 回去查原文</b>先查撐住決定的數字和來源。</li>
+<li><b>5. 比對不同答案</b>分歧的地方就是要想的地方。</li>
+<li><b>6. 自己做決定</b>讓它攤開取捨，然後闔上筆電。</li>
+<li><b>7. 知道哪些不交出去</b>品味、倫理、信任、扛責任。</li>
+</ul>
+<p>七個沒有一個跟特定工具有關，下次換模型也不用重學。如果只想試一件：</p>
+<p class="pull">下次 AI 給你的東西裡有數字和來源，打開來源，找到那個數字。</p>
+
+<h2>結尾</h2>
+<p>講者最後留了一個問題，還補了一句「最好不是 prompt engineering」：</p>
+<p class="q">你的第八個技能是什麼？</p>
+
+<footer>
+參考資料：
+<ul>
+<li>原片：IBM Technology，<a href="https://youtu.be/q90cWKfItQU">7 AI Skills You Actually Need</a>，講者 Bri Kopecki，2026-12-03</li>
+<li>中文短片：Jerry_AI，<a href="https://www.youtube.com/shorts/CtKmeiEaTqk">先別追新AI工具，AI 時代該練的 7 個不過期技能</a></li>
+</ul>
+本頁依原片英文字幕整理，引句為意譯。對照到工程工作的例子是自己加的。
+</footer>
+</main>
+</body>
+</html>
